@@ -6,4 +6,4 @@ export const useUserStore = defineStore('user', () => {
     return {
         pseudo,
     }
-})
+}, { persist: true })
