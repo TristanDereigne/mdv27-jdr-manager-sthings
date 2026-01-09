@@ -8,7 +8,8 @@ import {
   PlayerSelector, 
   PlayerInventory, 
   SharedClues, 
-  LocationSelector 
+  LocationSelector,
+  QuestList
 } from '@/components/player'
 import type { Joueur } from '@/models/game'
 
@@ -156,6 +157,9 @@ function handlePlayerMove(lieuId: string) {
             <h3>Aucun joueur sélectionné</h3>
             <p>Sélectionnez un joueur dans la liste pour voir ses informations</p>
           </div>
+
+          <!-- Quest List -->
+          <QuestList :player="selectedPlayer" />
 
           <!-- Inventory & Clues Grid -->
           <div class="content-grid">
