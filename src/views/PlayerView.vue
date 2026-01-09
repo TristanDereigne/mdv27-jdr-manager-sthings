@@ -135,6 +135,8 @@ function handlePlayerMove(lieuId: string) {
             <p>Sélectionnez un joueur dans la liste pour voir ses informations</p>
           </div>
 
+          <QuestList :player="selectedPlayer" />
+
           <div class="content-grid">
             <PlayerInventory :player="selectedPlayer" />
 
