@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// DashboardView.vue - MJ Dashboard (Développeur A)
 import { RouterLink } from 'vue-router'
 import { useUserStore } from '../stores/userStore'
 
@@ -9,7 +8,6 @@ const userStore = useUserStore()
 <template>
   <div class="dashboard-container">
     <div class="dashboard-content">
-      <!-- Header -->
       <div class="dashboard-header">
         <div class="dashboard-icon">
           <svg 
@@ -31,14 +29,12 @@ const userStore = useUserStore()
         <p class="dashboard-subtitle">Contrôlez votre campagne depuis le QG</p>
       </div>
 
-      <!-- Welcome -->
       <div class="welcome-card">
         <p class="welcome-text">
           Bienvenue, <span class="welcome-name">{{ userStore.pseudo || 'Maître du Jeu' }}</span>
         </p>
       </div>
 
-      <!-- Info message -->
       <div class="info-card">
         <svg 
           xmlns="http://www.w3.org/2000/svg" 
@@ -58,7 +54,6 @@ const userStore = useUserStore()
         <p>Cette section est en cours de développement par le Développeur A.</p>
       </div>
 
-      <!-- Quick Actions -->
       <div class="quick-actions">
         <RouterLink to="/library" class="action-card">
           <svg 

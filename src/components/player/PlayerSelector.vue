@@ -1,42 +1,30 @@
 <script setup lang="ts">
-// PlayerSelector.vue - Component for selecting active player
-// Developer B - Player Components
 import { computed } from 'vue'
 import { usePlayerStore } from '@/stores/playerStore'
 import { useEntityStore } from '@/stores/entityStore'
 import type { Joueur } from '@/models/game'
 
-// Props definition
 interface Props {
   selectedPlayerId: string | null
 }
 
 const props = defineProps<Props>()
 
-// Emits definition
 const emit = defineEmits<{
   (e: 'select', playerId: string): void
 }>()
 
-// Stores
 const playerStore = usePlayerStore()
 const entityStore = useEntityStore()
 
-// Get all players
 const players = computed(() => playerStore.players)
 
-/**
- * Get player location name
- */
 function getPlayerLocation(player: Joueur): string {
   if (!player.idLieu) return 'Non défini'
   const lieu = entityStore.lieux.find(l => l.id === player.idLieu)
   return lieu?.nom || 'Lieu inconnu'
 }
 
-/**
- * Get status class based on player state
- */
 function getStatusClass(player: Joueur): string {
   return player.etat === 'vivant' ? 'status-alive' : 'status-dead'
 }
@@ -62,7 +50,6 @@ function getStatusClass(player: Joueur): string {
       Sélectionner un joueur
     </h3>
 
-    <!-- Players list -->
     <div v-if="players.length > 0" class="players-list">
       <button
         v-for="player in players"
@@ -74,12 +61,10 @@ function getStatusClass(player: Joueur): string {
         }"
         @click="emit('select', player.id)"
       >
-        <!-- Avatar -->
         <div class="player-avatar" :class="getStatusClass(player)">
           {{ player.pseudoPerso.charAt(0).toUpperCase() }}
         </div>
 
-        <!-- Info -->
         <div class="player-info">
           <span class="player-name">{{ player.pseudoPerso }}</span>
           <span class="player-location">
@@ -101,14 +86,12 @@ function getStatusClass(player: Joueur): string {
           </span>
         </div>
 
-        <!-- Status badge -->
         <span class="badge" :class="player.etat === 'vivant' ? 'badge-secondary' : 'badge-danger'">
           {{ player.etat }}
         </span>
       </button>
     </div>
 
-    <!-- Empty state -->
     <div v-else class="empty-state-mini">
       <p>Aucun joueur dans la campagne</p>
     </div>

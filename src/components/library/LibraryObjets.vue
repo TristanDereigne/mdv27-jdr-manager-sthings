@@ -1,15 +1,11 @@
 <script setup lang="ts">
-// LibraryObjets.vue - CRUD component for managing Objets (Items)
-// Developer B - Library Components
 import { ref, computed } from 'vue'
 import { useEntityStore } from '@/stores/entityStore'
 import { SearchInput, EntityList, EntityModal, ConfirmModal, EmptyState } from '@/components/common'
 import type { Objet } from '@/models/game'
 
-// Store
 const entityStore = useEntityStore()
 
-// Reactive state
 const searchQuery = ref('')
 const isModalOpen = ref(false)
 const modalMode = ref<'create' | 'edit'>('create')
@@ -17,38 +13,25 @@ const selectedEntity = ref<Objet | null>(null)
 const isConfirmDeleteOpen = ref(false)
 const entityToDelete = ref<Objet | null>(null)
 
-// Computed - get objets from store
 const objets = computed(() => entityStore.objets)
 
-/**
- * Open modal to create a new objet
- */
 function openCreateModal() {
   modalMode.value = 'create'
   selectedEntity.value = null
   isModalOpen.value = true
 }
 
-/**
- * Open modal to edit an existing objet
- */
 function openEditModal(objet: Objet) {
   modalMode.value = 'edit'
   selectedEntity.value = objet
   isModalOpen.value = true
 }
 
-/**
- * Close modal
- */
 function closeModal() {
   isModalOpen.value = false
   selectedEntity.value = null
 }
 
-/**
- * Handle save from modal (create or update)
- */
 function handleSave(entity: Objet) {
   if (modalMode.value === 'create') {
     entityStore.addObjet(entity)
@@ -58,17 +41,11 @@ function handleSave(entity: Objet) {
   closeModal()
 }
 
-/**
- * Open delete confirmation
- */
 function openDeleteConfirm(objet: Objet) {
   entityToDelete.value = objet
   isConfirmDeleteOpen.value = true
 }
 
-/**
- * Confirm delete
- */
 function confirmDelete() {
   if (entityToDelete.value) {
     entityStore.deleteObjet(entityToDelete.value.id)
@@ -77,17 +54,11 @@ function confirmDelete() {
   isConfirmDeleteOpen.value = false
 }
 
-/**
- * Cancel delete
- */
 function cancelDelete() {
   entityToDelete.value = null
   isConfirmDeleteOpen.value = false
 }
 
-/**
- * Duplicate an objet
- */
 function duplicateObjet(objet: Objet) {
   const duplicate: Objet = {
     ...objet,
@@ -100,7 +71,6 @@ function duplicateObjet(objet: Objet) {
 
 <template>
   <div class="library-section animate-fadeIn">
-    <!-- Header -->
     <div class="library-header">
       <div class="library-header-left">
         <h3 class="library-title">
@@ -150,7 +120,6 @@ function duplicateObjet(objet: Objet) {
       </div>
     </div>
 
-    <!-- Content -->
     <EntityList
       :entities="objets"
       :search-query="searchQuery"
@@ -170,7 +139,6 @@ function duplicateObjet(objet: Objet) {
       </template>
     </EntityList>
 
-    <!-- Create/Edit Modal -->
     <EntityModal
       :is-open="isModalOpen"
       :mode="modalMode"
@@ -180,7 +148,6 @@ function duplicateObjet(objet: Objet) {
       @save="handleSave"
     />
 
-    <!-- Delete Confirmation Modal -->
     <ConfirmModal
       v-if="isConfirmDeleteOpen"
       title="Supprimer l'objet"

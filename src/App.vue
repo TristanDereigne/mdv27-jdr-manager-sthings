@@ -1,10 +1,8 @@
 <script setup lang="ts">
-// App.vue - Root component with navigation
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 
 const route = useRoute()
 
-// Navigation items
 const navItems = [
   { path: '/', label: 'Accueil', icon: 'home' },
   { path: '/dashboard', label: 'Dashboard MJ', icon: 'settings' },
@@ -12,16 +10,13 @@ const navItems = [
   { path: '/player', label: 'Joueur', icon: 'user' }
 ]
 
-// Check if current route matches
 const isActive = (path: string) => route.path === path
 </script>
 
 <template>
   <div class="app-layout">
-    <!-- Navigation Bar -->
     <nav class="app-nav">
       <div class="nav-container">
-        <!-- Logo -->
         <RouterLink to="/" class="nav-logo">
           <svg 
             xmlns="http://www.w3.org/2000/svg" 
@@ -43,7 +38,6 @@ const isActive = (path: string) => route.path === path
           <span>JDR Manager</span>
         </RouterLink>
 
-        <!-- Navigation Links -->
         <div class="nav-links">
           <RouterLink 
             v-for="item in navItems" 
@@ -52,7 +46,6 @@ const isActive = (path: string) => route.path === path
             class="nav-link"
             :class="{ active: isActive(item.path) }"
           >
-            <!-- Home icon -->
             <svg 
               v-if="item.icon === 'home'"
               xmlns="http://www.w3.org/2000/svg" 
@@ -69,7 +62,6 @@ const isActive = (path: string) => route.path === path
               <polyline points="9 22 9 12 15 12 15 22"></polyline>
             </svg>
 
-            <!-- Settings icon (MJ) -->
             <svg 
               v-else-if="item.icon === 'settings'"
               xmlns="http://www.w3.org/2000/svg" 
@@ -86,7 +78,6 @@ const isActive = (path: string) => route.path === path
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
             </svg>
 
-            <!-- Book icon (Library) -->
             <svg 
               v-else-if="item.icon === 'book'"
               xmlns="http://www.w3.org/2000/svg" 
@@ -103,7 +94,6 @@ const isActive = (path: string) => route.path === path
               <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
             </svg>
 
-            <!-- User icon (Player) -->
             <svg 
               v-else-if="item.icon === 'user'"
               xmlns="http://www.w3.org/2000/svg" 
@@ -126,7 +116,6 @@ const isActive = (path: string) => route.path === path
       </div>
     </nav>
 
-    <!-- Main Content -->
     <main class="app-main">
       <RouterView />
     </main>
@@ -217,7 +206,6 @@ const isActive = (path: string) => route.path === path
   flex: 1;
 }
 
-/* Mobile Navigation */
 @media (max-width: 768px) {
   .nav-container {
     padding: 0 1rem;

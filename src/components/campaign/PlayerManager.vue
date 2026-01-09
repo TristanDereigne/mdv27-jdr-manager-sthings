@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 import type { Joueur } from "@/models/game"
 import { usePlayerStore } from "@/stores/playerStore"
 import { useEntityStore } from "@/stores/entityStore"
-import { useCampaignStore } from "@/stores/campaignStore" // Import
+import { useCampaignStore } from "@/stores/campaignStore"
 import { BaseModal, ConfirmModal, EmptyState, SearchInput } from "@/components/common"
 
 const playerStore = usePlayerStore()
@@ -67,7 +67,6 @@ function confirmDelete(id: string) {
 function handleDelete() {
   if (selectedId.value) {
     playerStore.deletePlayer(selectedId.value)
-    // Retirer de la campagne
     campaignStore.campaigns.forEach(c => {
       if (c.listeJoueurs.includes(selectedId.value!)) {
         const newList = c.listeJoueurs.filter(pid => pid !== selectedId.value)
@@ -91,7 +90,6 @@ function savePlayer() {
     playerStore.addPlayer(newPlayer)
   }
 
-  // Liaison Campagne
   if (selectedCampaignId.value) {
     campaignStore.campaigns.forEach(c => {
       if (c.id !== selectedCampaignId.value && c.listeJoueurs.includes(playerId)) {

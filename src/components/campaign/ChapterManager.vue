@@ -2,18 +2,18 @@
 import { ref, computed } from 'vue'
 import type { Chapitre } from "@/models/game"
 import { useChapterStore } from "@/stores/chapterStore"
-import { useCampaignStore } from "@/stores/campaignStore" // Import store campagne
+import { useCampaignStore } from "@/stores/campaignStore"
 import { BaseModal, ConfirmModal, EmptyState, SearchInput } from "@/components/common"
 
 const chapterStore = useChapterStore()
-const campaignStore = useCampaignStore() // Init store
+const campaignStore = useCampaignStore()
 
 const searchQuery = ref('')
 const showModal = ref(false)
 const showDeleteModal = ref(false)
 const isEditing = ref(false)
 const selectedId = ref<string | null>(null)
-const selectedCampaignId = ref<string>('') // ID campagne parente
+const selectedCampaignId = ref<string>('')
 
 const defaultForm: Chapitre = {
   id: '',
@@ -31,7 +31,6 @@ const defaultForm: Chapitre = {
 
 const form = ref<any>({ ...defaultForm })
 
-// Récupérer la liste des campagnes pour le select
 const availableCampaigns = computed(() => campaignStore.campaigns)
 
 const filteredChapters = computed(() => {
@@ -51,7 +50,6 @@ function openCreate() {
 function openEdit(chapter: Chapitre) {
   isEditing.value = true
   form.value = { ...chapter }
-  // Trouver à quelle campagne appartient ce chapitre
   const parent = campaignStore.campaigns.find(c => c.listeChapitres.includes(chapter.id))
   selectedCampaignId.value = parent ? parent.id : ''
   showModal.value = true
@@ -65,7 +63,6 @@ function confirmDelete(id: string) {
 function handleDelete() {
   if (selectedId.value) {
     chapterStore.deleteChapter(selectedId.value)
-    // Retirer le chapitre des campagnes
     campaignStore.campaigns.forEach(c => {
       if (c.listeChapitres.includes(selectedId.value!)) {
         const newList = c.listeChapitres.filter(cid => cid !== selectedId.value)
@@ -88,9 +85,7 @@ function saveChapter() {
     chapterStore.addChapter(newChapter)
   }
 
-  // Mise à jour de la liaison avec la campagne
   if (selectedCampaignId.value) {
-    // Retirer de l'ancienne campagne si changement (optionnel mais propre)
     campaignStore.campaigns.forEach(c => {
       if (c.id !== selectedCampaignId.value && c.listeChapitres.includes(chapterId)) {
         campaignStore.updateCampaign(c.id, {
@@ -99,7 +94,6 @@ function saveChapter() {
       }
     })
 
-    // Ajouter à la nouvelle campagne
     const campaign = campaignStore.campaigns.find(c => c.id === selectedCampaignId.value)
     if (campaign && !campaign.listeChapitres.includes(chapterId)) {
       campaignStore.updateCampaign(campaign.id, {

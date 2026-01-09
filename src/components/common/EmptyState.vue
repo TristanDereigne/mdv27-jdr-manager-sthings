@@ -1,8 +1,4 @@
 <script setup lang="ts">
-// EmptyState.vue - Empty state placeholder component
-// Developer B - Common Components
-
-// Props definition
 interface Props {
   title: string
   description?: string
@@ -14,7 +10,6 @@ const props = withDefaults(defineProps<Props>(), {
   icon: 'folder'
 })
 
-// Emits definition
 const emit = defineEmits<{
   (e: 'action'): void
 }>()
@@ -22,9 +17,7 @@ const emit = defineEmits<{
 
 <template>
   <div class="empty-state">
-    <!-- Icon based on type -->
     <div class="empty-state-icon">
-      <!-- Search Icon -->
       <svg 
         v-if="props.icon === 'search'"
         xmlns="http://www.w3.org/2000/svg" 
@@ -41,7 +34,6 @@ const emit = defineEmits<{
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
 
-      <!-- Folder Icon -->
       <svg 
         v-else-if="props.icon === 'folder'"
         xmlns="http://www.w3.org/2000/svg" 
@@ -57,7 +49,6 @@ const emit = defineEmits<{
         <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
       </svg>
 
-      <!-- Map Icon (for Lieux) -->
       <svg 
         v-else-if="props.icon === 'map'"
         xmlns="http://www.w3.org/2000/svg" 
@@ -75,7 +66,6 @@ const emit = defineEmits<{
         <line x1="16" y1="6" x2="16" y2="22"></line>
       </svg>
 
-      <!-- Package Icon (for Objets) -->
       <svg 
         v-else-if="props.icon === 'package'"
         xmlns="http://www.w3.org/2000/svg" 
@@ -93,7 +83,6 @@ const emit = defineEmits<{
         <line x1="12" y1="22" x2="12" y2="12"></line>
       </svg>
 
-      <!-- Lightbulb Icon (for Indices) -->
       <svg 
         v-else-if="props.icon === 'lightbulb'"
         xmlns="http://www.w3.org/2000/svg" 
@@ -111,7 +100,6 @@ const emit = defineEmits<{
         <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
       </svg>
 
-      <!-- Users Icon (for PNJ) -->
       <svg 
         v-else-if="props.icon === 'users'"
         xmlns="http://www.w3.org/2000/svg" 
@@ -131,15 +119,12 @@ const emit = defineEmits<{
       </svg>
     </div>
 
-    <!-- Title -->
     <h4 class="empty-state-title">{{ title }}</h4>
 
-    <!-- Description -->
     <p v-if="description" class="empty-state-description">
       {{ description }}
     </p>
 
-    <!-- Action Button -->
     <button 
       v-if="actionLabel" 
       class="btn btn-primary mt-4"

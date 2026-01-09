@@ -1,10 +1,7 @@
 <script setup lang="ts">
-// PasswordModal.vue - Modal for entering passwords to activate/resolve quests/chapters
-// Developer B - Player Components
 import { ref, watch } from 'vue'
 import BaseModal from '@/components/common/BaseModal.vue'
 
-// Props definition
 interface Props {
   isOpen: boolean
   title: string
@@ -16,19 +13,16 @@ const props = withDefaults(defineProps<Props>(), {
   actionLabel: 'Valider'
 })
 
-// Emits definition
 const emit = defineEmits<{
   (e: 'close'): void
   (e: 'submit', password: string): void
 }>()
 
-// Password input
 const password = ref('')
 const showPassword = ref(false)
 const isSubmitting = ref(false)
 const error = ref('')
 
-// Reset when modal opens
 watch(() => props.isOpen, (isOpen) => {
   if (isOpen) {
     password.value = ''
@@ -38,9 +32,6 @@ watch(() => props.isOpen, (isOpen) => {
   }
 })
 
-/**
- * Handle form submission
- */
 async function handleSubmit() {
   if (!password.value.trim()) {
     error.value = 'Veuillez entrer un mot de passe'
@@ -53,22 +44,15 @@ async function handleSubmit() {
   emit('submit', password.value)
 }
 
-/**
- * Toggle password visibility
- */
 function togglePasswordVisibility() {
   showPassword.value = !showPassword.value
 }
 
-/**
- * Set error message (called from parent)
- */
 function setError(message: string) {
   error.value = message
   isSubmitting.value = false
 }
 
-// Expose setError to parent
 defineExpose({ setError })
 </script>
 
@@ -80,12 +64,10 @@ defineExpose({ setError })
     @close="emit('close')"
   >
     <form @submit.prevent="handleSubmit" class="password-form">
-      <!-- Description -->
       <p v-if="description" class="form-description">
         {{ description }}
       </p>
 
-      <!-- Password input -->
       <div class="form-group">
         <label class="form-label" for="password-input">
           Mot de passe
@@ -105,7 +87,6 @@ defineExpose({ setError })
             class="toggle-visibility"
             @click="togglePasswordVisibility"
           >
-            <!-- Eye icon (show) -->
             <svg 
               v-if="!showPassword"
               xmlns="http://www.w3.org/2000/svg" 
@@ -121,7 +102,6 @@ defineExpose({ setError })
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
               <circle cx="12" cy="12" r="3"></circle>
             </svg>
-            <!-- Eye off icon (hide) -->
             <svg 
               v-else
               xmlns="http://www.w3.org/2000/svg" 
@@ -141,7 +121,6 @@ defineExpose({ setError })
         </div>
       </div>
 
-      <!-- Error message -->
       <p v-if="error" class="error-message">
         <svg 
           xmlns="http://www.w3.org/2000/svg" 

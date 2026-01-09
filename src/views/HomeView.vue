@@ -1,12 +1,10 @@
 <script setup lang="ts">
-// HomeView.vue - Landing page
 import { RouterLink } from 'vue-router'
 </script>
 
 <template>
   <div class="home-container">
     <div class="home-content">
-      <!-- Logo/Icon -->
       <div class="home-icon">
         <svg 
           xmlns="http://www.w3.org/2000/svg" 
@@ -27,19 +25,16 @@ import { RouterLink } from 'vue-router'
         </svg>
       </div>
 
-      <!-- Title -->
       <h1 class="home-title">
         Dungeons & Dragons
         <span class="home-subtitle">Campaign Manager</span>
       </h1>
 
-      <!-- Description -->
       <p class="home-description">
         Gérez vos campagnes de jeu de rôle, suivez la progression de vos joueurs 
         et organisez vos quêtes à travers donjons et dragons.
       </p>
 
-      <!-- CTA Buttons -->
       <div class="home-actions">
         <RouterLink to="/dashboard" class="btn btn-primary btn-lg">
           <svg 
@@ -78,7 +73,6 @@ import { RouterLink } from 'vue-router'
         </RouterLink>
       </div>
 
-      <!-- Quick links -->
       <div class="home-links">
         <RouterLink to="/library" class="home-link">
           <svg 

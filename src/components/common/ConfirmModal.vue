@@ -1,9 +1,6 @@
 <script setup lang="ts">
-// ConfirmModal.vue - Confirmation dialog component
-// Developer B - Common Components
 import BaseModal from './BaseModal.vue'
 
-// Props definition
 interface Props {
   title?: string
   message: string
@@ -19,13 +16,11 @@ const props = withDefaults(defineProps<Props>(), {
   confirmVariant: 'primary'
 })
 
-// Emits definition
 const emit = defineEmits<{
   (e: 'confirm'): void
   (e: 'cancel'): void
 }>()
 
-// Button class based on variant
 const confirmButtonClass = {
   primary: 'btn btn-primary',
   danger: 'btn btn-danger',
@@ -35,12 +30,10 @@ const confirmButtonClass = {
 
 <template>
   <BaseModal :title="props.title" size="sm" @close="emit('cancel')">
-    <!-- Message -->
     <p class="text-secondary text-center py-4">
       {{ message }}
     </p>
 
-    <!-- Actions -->
     <template #footer>
       <button class="btn btn-ghost" @click="emit('cancel')">
         {{ cancelText }}
@@ -56,6 +49,5 @@ const confirmButtonClass = {
 </template>
 
 <style scoped>
-/* Additional scoped styles if needed */
 </style>
 

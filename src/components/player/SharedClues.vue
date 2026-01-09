@@ -1,29 +1,22 @@
 <script setup lang="ts">
-// SharedClues.vue - Display shared indices/clues for all players
-// Developer B - Player Components
 import { ref, computed } from 'vue'
 import { useEntityStore } from '@/stores/entityStore'
 import { useCampaignStore } from '@/stores/campaignStore'
 
-// Props definition (could receive campaign-specific indices in the future)
 interface Props {
   campaignId?: string
 }
 
 const props = defineProps<Props>()
 
-// Stores
 const entityStore = useEntityStore()
 
-// Search query
 const searchQuery = ref('')
 
-// Get visible indices (not hidden)
 const visibleIndices = computed(() => {
   return entityStore.indices.filter(indice => !indice.hidden)
 })
 
-// Filter indices based on search
 const filteredIndices = computed(() => {
   if (!searchQuery.value.trim()) {
     return visibleIndices.value
@@ -36,12 +29,8 @@ const filteredIndices = computed(() => {
   )
 })
 
-// Track expanded state for each indice
 const expandedIndices = ref<Set<string>>(new Set())
 
-/**
- * Toggle expanded state of an indice
- */
 function toggleExpand(indiceId: string) {
   if (expandedIndices.value.has(indiceId)) {
     expandedIndices.value.delete(indiceId)
@@ -50,9 +39,6 @@ function toggleExpand(indiceId: string) {
   }
 }
 
-/**
- * Check if an indice is expanded
- */
 function isExpanded(indiceId: string): boolean {
   return expandedIndices.value.has(indiceId)
 }
@@ -82,7 +68,6 @@ function isExpanded(indiceId: string): boolean {
       </h3>
     </div>
 
-    <!-- Search -->
     <div class="search-container-mini">
       <svg 
         class="search-icon" 
@@ -107,7 +92,6 @@ function isExpanded(indiceId: string): boolean {
       />
     </div>
 
-    <!-- Clues list -->
     <div v-if="filteredIndices.length > 0" class="clues-list">
       <div
         v-for="indice in filteredIndices"
@@ -117,7 +101,6 @@ function isExpanded(indiceId: string): boolean {
         @click="toggleExpand(indice.id)"
       >
         <div class="clue-header">
-          <!-- Icon -->
           <div class="clue-icon">
             <svg 
               xmlns="http://www.w3.org/2000/svg" 
@@ -136,10 +119,8 @@ function isExpanded(indiceId: string): boolean {
             </svg>
           </div>
 
-          <!-- Name -->
           <h4 class="clue-name">{{ indice.nom }}</h4>
 
-          <!-- Expand icon -->
           <svg 
             class="expand-icon"
             :class="{ rotated: isExpanded(indice.id) }"
@@ -157,14 +138,12 @@ function isExpanded(indiceId: string): boolean {
           </svg>
         </div>
 
-        <!-- Expanded content -->
         <div v-if="isExpanded(indice.id)" class="clue-content">
           <p class="clue-text">{{ indice.text || 'Aucun texte disponible' }}</p>
         </div>
       </div>
     </div>
 
-    <!-- Empty state -->
     <div v-else class="empty-clues">
       <svg 
         xmlns="http://www.w3.org/2000/svg" 

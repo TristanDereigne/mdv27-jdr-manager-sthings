@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 import type { Quete } from "@/models/game"
 import { useQuestStore } from "@/stores/questStore"
 import { useEntityStore } from "@/stores/entityStore"
-import { useChapterStore } from "@/stores/chapterStore" // Import store chapitre
+import { useChapterStore } from "@/stores/chapterStore"
 import { BaseModal, ConfirmModal, EmptyState, SearchInput } from "@/components/common"
 
 const questStore = useQuestStore()
@@ -34,7 +34,7 @@ const defaultForm: Quete = {
 const form = ref<Quete>({ ...defaultForm })
 
 const availableLocations = computed(() => entityStore.lieux)
-const availableChapters = computed(() => chapterStore.chapters) // Pour le select
+const availableChapters = computed(() => chapterStore.chapters)
 
 const filteredQuests = computed(() => {
   if (!searchQuery.value) return questStore.quests
@@ -56,7 +56,6 @@ function openCreate() {
 function openEdit(quest: Quete) {
   isEditing.value = true
   form.value = { ...quest }
-  // Trouver le chapitre parent
   const parent = chapterStore.chapters.find(c => c.listeQuetes.includes(quest.id))
   selectedChapterId.value = parent ? parent.id : ''
   showModal.value = true
@@ -70,7 +69,6 @@ function confirmDelete(id: string) {
 function handleDelete() {
   if (selectedId.value) {
     questStore.deleteQuest(selectedId.value)
-    // Retirer du chapitre
     chapterStore.chapters.forEach(c => {
       if (c.listeQuetes.includes(selectedId.value!)) {
         const newList = c.listeQuetes.filter(qid => qid !== selectedId.value)
@@ -94,7 +92,6 @@ function saveQuest() {
     questStore.addQuest(newQuest)
   }
 
-  // Liaison Chapitre
   if (selectedChapterId.value) {
     chapterStore.chapters.forEach(c => {
       if (c.id !== selectedChapterId.value && c.listeQuetes.includes(questId)) {

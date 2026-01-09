@@ -1,15 +1,11 @@
 <script setup lang="ts">
-// LibraryPnj.vue - CRUD component for managing PNJ (Non-Player Characters)
-// Developer B - Library Components
 import { ref, computed } from 'vue'
 import { useEntityStore } from '@/stores/entityStore'
 import { SearchInput, EntityList, EntityModal, ConfirmModal, EmptyState } from '@/components/common'
 import type { PNJ } from '@/models/game'
 
-// Store
 const entityStore = useEntityStore()
 
-// Reactive state
 const searchQuery = ref('')
 const isModalOpen = ref(false)
 const modalMode = ref<'create' | 'edit'>('create')
@@ -17,38 +13,25 @@ const selectedEntity = ref<PNJ | null>(null)
 const isConfirmDeleteOpen = ref(false)
 const entityToDelete = ref<PNJ | null>(null)
 
-// Computed - get pnjs from store
 const pnjs = computed(() => entityStore.pnjs)
 
-/**
- * Open modal to create a new PNJ
- */
 function openCreateModal() {
   modalMode.value = 'create'
   selectedEntity.value = null
   isModalOpen.value = true
 }
 
-/**
- * Open modal to edit an existing PNJ
- */
 function openEditModal(pnj: PNJ) {
   modalMode.value = 'edit'
   selectedEntity.value = pnj
   isModalOpen.value = true
 }
 
-/**
- * Close modal
- */
 function closeModal() {
   isModalOpen.value = false
   selectedEntity.value = null
 }
 
-/**
- * Handle save from modal (create or update)
- */
 function handleSave(entity: PNJ) {
   if (modalMode.value === 'create') {
     entityStore.addPnj(entity)
@@ -58,17 +41,11 @@ function handleSave(entity: PNJ) {
   closeModal()
 }
 
-/**
- * Open delete confirmation
- */
 function openDeleteConfirm(pnj: PNJ) {
   entityToDelete.value = pnj
   isConfirmDeleteOpen.value = true
 }
 
-/**
- * Confirm delete
- */
 function confirmDelete() {
   if (entityToDelete.value) {
     entityStore.deletePnj(entityToDelete.value.id)
@@ -77,17 +54,11 @@ function confirmDelete() {
   isConfirmDeleteOpen.value = false
 }
 
-/**
- * Cancel delete
- */
 function cancelDelete() {
   entityToDelete.value = null
   isConfirmDeleteOpen.value = false
 }
 
-/**
- * Duplicate a PNJ
- */
 function duplicatePnj(pnj: PNJ) {
   const duplicate: PNJ = {
     ...pnj,
@@ -100,7 +71,6 @@ function duplicatePnj(pnj: PNJ) {
 
 <template>
   <div class="library-section animate-fadeIn">
-    <!-- Header -->
     <div class="library-header">
       <div class="library-header-left">
         <h3 class="library-title">
@@ -151,7 +121,6 @@ function duplicatePnj(pnj: PNJ) {
       </div>
     </div>
 
-    <!-- Content -->
     <EntityList
       :entities="pnjs"
       :search-query="searchQuery"
@@ -171,7 +140,6 @@ function duplicatePnj(pnj: PNJ) {
       </template>
     </EntityList>
 
-    <!-- Create/Edit Modal -->
     <EntityModal
       :is-open="isModalOpen"
       :mode="modalMode"
@@ -181,7 +149,6 @@ function duplicatePnj(pnj: PNJ) {
       @save="handleSave"
     />
 
-    <!-- Delete Confirmation Modal -->
     <ConfirmModal
       v-if="isConfirmDeleteOpen"
       title="Supprimer le PNJ"

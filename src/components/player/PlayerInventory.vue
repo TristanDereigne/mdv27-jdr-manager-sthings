@@ -1,21 +1,16 @@
 <script setup lang="ts">
-// PlayerInventory.vue - Display player's inventory (objects)
-// Developer B - Player Components
 import { computed } from 'vue'
 import { useEntityStore } from '@/stores/entityStore'
 import type { Joueur } from '@/models/game'
 
-// Props definition
 interface Props {
   player: Joueur | null
 }
 
 const props = defineProps<Props>()
 
-// Store
 const entityStore = useEntityStore()
 
-// Get player's objects with full details
 const playerObjects = computed(() => {
   if (!props.player?.listeObjet) return []
   
@@ -47,14 +42,12 @@ const playerObjects = computed(() => {
       <span class="item-count">{{ playerObjects.length }}</span>
     </h3>
 
-    <!-- Objects list -->
     <div v-if="playerObjects.length > 0" class="inventory-grid">
       <div
         v-for="objet in playerObjects"
         :key="objet?.id"
         class="inventory-item"
       >
-        <!-- Icon -->
         <div class="item-icon">
           <svg 
             xmlns="http://www.w3.org/2000/svg" 
@@ -73,7 +66,6 @@ const playerObjects = computed(() => {
           </svg>
         </div>
 
-        <!-- Content -->
         <div class="item-content">
           <h4 class="item-name">{{ objet?.nom }}</h4>
           <p class="item-description">{{ objet?.description || 'Aucune description' }}</p>
@@ -81,7 +73,6 @@ const playerObjects = computed(() => {
       </div>
     </div>
 
-    <!-- Empty state -->
     <div v-else class="empty-inventory">
       <svg 
         xmlns="http://www.w3.org/2000/svg" 
