@@ -1,8 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 
-// Lazy load views for better performance
-const HomeView = () => import("@/components/HomeView.vue");
-const DashboardView = () => import("@/components/DashboardView.vue");
+const HomeView = () => import("@/views/HomeView.vue");
+const MjView = () => import("@/views/MjView.vue");
 const LibraryView = () => import("@/views/LibraryView.vue");
 const PlayerView = () => import("@/views/PlayerView.vue");
 
@@ -11,11 +10,13 @@ const routes = [
     path: "/",
     name: "home",
     component: HomeView,
+    meta: { title: "Accueil" },
   },
   {
     path: "/dashboard",
-    name: "dashboard",
-    component: DashboardView,
+    name: "mj-dashboard",
+    component: MjView,
+    meta: { title: "Éditeur MJ" },
   },
   {
     path: "/library",
@@ -36,7 +37,6 @@ const router = createRouter({
   routes,
 });
 
-// Update document title based on route meta
 router.afterEach((to) => {
   const title = to.meta?.title as string | undefined;
   document.title = title ? `${title} - JDR Manager` : "JDR Manager";

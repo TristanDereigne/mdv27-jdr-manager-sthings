@@ -13,6 +13,8 @@ export interface Chapitre {
     id: string;
     listeQuetes: string[];
     etat: string;
+    nom: string;
+    description: string;
     commentaire: string;
     mdpActivation: string;
     mdpResolution: string;
