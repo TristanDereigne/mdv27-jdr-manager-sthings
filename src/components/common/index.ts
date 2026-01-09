@@ -1,6 +1,3 @@
-// Common components barrel export
-// Developer B - Common Components
-
 export { default as BaseModal } from './BaseModal.vue'
 export { default as ConfirmModal } from './ConfirmModal.vue'
 export { default as SearchInput } from './SearchInput.vue'

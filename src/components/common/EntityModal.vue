@@ -1,14 +1,10 @@
 <script setup lang="ts">
-// EntityModal.vue - Generic modal for creating/editing entities
-// Developer B - Common Components
 import { ref, watch, computed } from 'vue'
 import BaseModal from './BaseModal.vue'
 import type { Lieu, Objet, Indice, PNJ } from '@/models/game'
 
-// Entity type union
 type Entity = Lieu | Objet | Indice | PNJ
 
-// Props definition
 interface Props {
   isOpen: boolean
   mode: 'create' | 'edit'
@@ -20,13 +16,11 @@ const props = withDefaults(defineProps<Props>(), {
   entity: null
 })
 
-// Emits definition
 const emit = defineEmits<{
   (e: 'close'): void
   (e: 'save', entity: Entity): void
 }>()
 
-// Form data
 const formData = ref({
   id: '',
   nom: '',
@@ -36,7 +30,6 @@ const formData = ref({
   hidden: false
 })
 
-// Modal title based on mode and entity type
 const modalTitle = computed(() => {
   const typeLabels: Record<string, string> = {
     lieu: 'Lieu',
@@ -48,10 +41,8 @@ const modalTitle = computed(() => {
   return `${action} ${typeLabels[props.entityType]}`
 })
 
-// Check if entity is Indice (has text field instead of description)
 const isIndice = computed(() => props.entityType === 'indice')
 
-// Watch for entity changes to populate form
 watch(() => props.entity, (newEntity) => {
   if (newEntity) {
     formData.value = {
@@ -67,16 +58,12 @@ watch(() => props.entity, (newEntity) => {
   }
 }, { immediate: true })
 
-// Watch for modal open state
 watch(() => props.isOpen, (isOpen) => {
   if (isOpen && props.mode === 'create') {
     resetForm()
   }
 })
 
-/**
- * Reset form to default values
- */
 function resetForm() {
   formData.value = {
     id: '',
@@ -88,23 +75,15 @@ function resetForm() {
   }
 }
 
-/**
- * Generate unique ID for new entities
- */
 function generateId(): string {
   return `${props.entityType}_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`
 }
 
-/**
- * Handle form submission
- */
 function handleSubmit() {
-  // Validate required fields
   if (!formData.value.nom.trim()) {
     return
   }
 
-  // Build entity object based on type
   const entity: Entity = {
     id: props.mode === 'create' ? generateId() : formData.value.id,
     nom: formData.value.nom.trim(),
@@ -119,9 +98,6 @@ function handleSubmit() {
   emit('save', entity)
 }
 
-/**
- * Handle modal close
- */
 function handleClose() {
   emit('close')
 }
@@ -135,7 +111,6 @@ function handleClose() {
     @close="handleClose"
   >
     <form @submit.prevent="handleSubmit" class="entity-form">
-      <!-- Nom -->
       <div class="form-group">
         <label class="form-label" for="entity-nom">
           Nom <span class="text-danger">*</span>
@@ -150,7 +125,6 @@ function handleClose() {
         />
       </div>
 
-      <!-- Description (for Lieu, Objet, PNJ) -->
       <div v-if="!isIndice" class="form-group">
         <label class="form-label" for="entity-description">
           Description
@@ -164,7 +138,6 @@ function handleClose() {
         ></textarea>
       </div>
 
-      <!-- Text (for Indice only) -->
       <div v-if="isIndice" class="form-group">
         <label class="form-label" for="entity-text">
           Texte de l'indice
@@ -178,7 +151,6 @@ function handleClose() {
         ></textarea>
       </div>
 
-      <!-- Commentaire MJ -->
       <div class="form-group">
         <label class="form-label" for="entity-commentaire">
           Commentaire MJ
@@ -193,7 +165,6 @@ function handleClose() {
         ></textarea>
       </div>
 
-      <!-- Hidden checkbox -->
       <div class="form-group">
         <label class="form-checkbox">
           <input

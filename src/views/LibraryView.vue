@@ -1,16 +1,11 @@
 <script setup lang="ts">
-// LibraryView.vue - Main library page with tabs for different entity types
-// Developer B - Library View
 import { ref } from 'vue'
 import { LibraryLieux, LibraryObjets, LibraryIndices, LibraryPnj } from '@/components/library'
 
-// Available tabs
 type Tab = 'lieux' | 'objets' | 'indices' | 'pnj'
 
-// Active tab state
 const activeTab = ref<Tab>('lieux')
 
-// Tab configuration
 const tabs: { id: Tab; label: string; icon: string }[] = [
   { id: 'lieux', label: 'Lieux', icon: 'map' },
   { id: 'objets', label: 'Objets', icon: 'package' },
@@ -18,9 +13,6 @@ const tabs: { id: Tab; label: string; icon: string }[] = [
   { id: 'pnj', label: 'PNJ', icon: 'users' }
 ]
 
-/**
- * Change active tab
- */
 function setActiveTab(tab: Tab) {
   activeTab.value = tab
 }
@@ -28,7 +20,6 @@ function setActiveTab(tab: Tab) {
 
 <template>
   <div class="library-view">
-    <!-- Page Header -->
     <header class="library-page-header">
       <div class="header-content">
         <h1 class="page-title">Bibliothèque</h1>
@@ -38,7 +29,6 @@ function setActiveTab(tab: Tab) {
       </div>
     </header>
 
-    <!-- Tabs Navigation -->
     <nav class="tabs-container">
       <div class="tabs-wrapper">
         <button
@@ -48,7 +38,6 @@ function setActiveTab(tab: Tab) {
           :class="{ active: activeTab === tab.id }"
           @click="setActiveTab(tab.id)"
         >
-          <!-- Map icon -->
           <svg 
             v-if="tab.icon === 'map'"
             xmlns="http://www.w3.org/2000/svg" 
@@ -65,7 +54,6 @@ function setActiveTab(tab: Tab) {
             <circle cx="12" cy="10" r="3"></circle>
           </svg>
 
-          <!-- Package icon -->
           <svg 
             v-else-if="tab.icon === 'package'"
             xmlns="http://www.w3.org/2000/svg" 
@@ -83,7 +71,6 @@ function setActiveTab(tab: Tab) {
             <line x1="12" y1="22" x2="12" y2="12"></line>
           </svg>
 
-          <!-- Lightbulb icon -->
           <svg 
             v-else-if="tab.icon === 'lightbulb'"
             xmlns="http://www.w3.org/2000/svg" 
@@ -101,7 +88,6 @@ function setActiveTab(tab: Tab) {
             <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
           </svg>
 
-          <!-- Users icon -->
           <svg 
             v-else-if="tab.icon === 'users'"
             xmlns="http://www.w3.org/2000/svg" 
@@ -125,7 +111,6 @@ function setActiveTab(tab: Tab) {
       </div>
     </nav>
 
-    <!-- Tab Content -->
     <main class="tab-content">
       <LibraryLieux v-if="activeTab === 'lieux'" />
       <LibraryObjets v-else-if="activeTab === 'objets'" />

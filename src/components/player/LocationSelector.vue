@@ -1,47 +1,35 @@
 <script setup lang="ts">
-// LocationSelector.vue - Component for player to move between locations
-// Developer B - Player Components
 import { ref, computed } from 'vue'
 import { useEntityStore } from '@/stores/entityStore'
 import { usePlayerStore } from '@/stores/playerStore'
 import type { Joueur, Lieu } from '@/models/game'
 
-// Props definition
 interface Props {
   player: Joueur | null
 }
 
 const props = defineProps<Props>()
 
-// Emits
 const emit = defineEmits<{
   (e: 'move', lieuId: string): void
 }>()
 
-// Stores
 const entityStore = useEntityStore()
 const playerStore = usePlayerStore()
 
-// Get available locations (not hidden)
 const availableLocations = computed(() => {
   return entityStore.lieux.filter(lieu => !lieu.hidden)
 })
 
-// Current location
 const currentLocation = computed(() => {
   if (!props.player?.idLieu) return null
   return entityStore.lieux.find(l => l.id === props.player?.idLieu) || null
 })
 
-// Selected location for movement
 const selectedLocationId = ref<string>('')
 
-// Is moving animation
 const isMoving = ref(false)
 
-/**
- * Handle location selection and movement
- */
 async function handleMove() {
   if (!selectedLocationId.value || !props.player) return
   
@@ -80,7 +68,6 @@ async function handleMove() {
       Déplacement
     </h3>
 
-    <!-- Current location -->
     <div class="current-location">
       <span class="label">Position actuelle</span>
       <div class="location-display">
@@ -102,7 +89,6 @@ async function handleMove() {
       </div>
     </div>
 
-    <!-- Location selector -->
     <div class="move-form">
       <label class="form-label">Se déplacer vers</label>
       <select
@@ -164,7 +150,6 @@ async function handleMove() {
       </button>
     </div>
 
-    <!-- No player selected -->
     <div v-if="!player" class="no-player-warning">
       <svg 
         xmlns="http://www.w3.org/2000/svg" 

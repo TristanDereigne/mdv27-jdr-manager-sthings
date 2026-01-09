@@ -1,15 +1,11 @@
 <script setup lang="ts">
-// LibraryLieux.vue - CRUD component for managing Lieux (Locations)
-// Developer B - Library Components
 import { ref, computed } from 'vue'
 import { useEntityStore } from '@/stores/entityStore'
 import { SearchInput, EntityList, EntityModal, ConfirmModal, EmptyState } from '@/components/common'
 import type { Lieu } from '@/models/game'
 
-// Store
 const entityStore = useEntityStore()
 
-// Reactive state
 const searchQuery = ref('')
 const isModalOpen = ref(false)
 const modalMode = ref<'create' | 'edit'>('create')
@@ -17,38 +13,25 @@ const selectedEntity = ref<Lieu | null>(null)
 const isConfirmDeleteOpen = ref(false)
 const entityToDelete = ref<Lieu | null>(null)
 
-// Computed - get lieux from store
 const lieux = computed(() => entityStore.lieux)
 
-/**
- * Open modal to create a new lieu
- */
 function openCreateModal() {
   modalMode.value = 'create'
   selectedEntity.value = null
   isModalOpen.value = true
 }
 
-/**
- * Open modal to edit an existing lieu
- */
 function openEditModal(lieu: Lieu) {
   modalMode.value = 'edit'
   selectedEntity.value = lieu
   isModalOpen.value = true
 }
 
-/**
- * Close modal
- */
 function closeModal() {
   isModalOpen.value = false
   selectedEntity.value = null
 }
 
-/**
- * Handle save from modal (create or update)
- */
 function handleSave(entity: Lieu) {
   if (modalMode.value === 'create') {
     entityStore.addLieu(entity)
@@ -58,17 +41,11 @@ function handleSave(entity: Lieu) {
   closeModal()
 }
 
-/**
- * Open delete confirmation
- */
 function openDeleteConfirm(lieu: Lieu) {
   entityToDelete.value = lieu
   isConfirmDeleteOpen.value = true
 }
 
-/**
- * Confirm delete
- */
 function confirmDelete() {
   if (entityToDelete.value) {
     entityStore.deleteLieu(entityToDelete.value.id)
@@ -77,17 +54,11 @@ function confirmDelete() {
   isConfirmDeleteOpen.value = false
 }
 
-/**
- * Cancel delete
- */
 function cancelDelete() {
   entityToDelete.value = null
   isConfirmDeleteOpen.value = false
 }
 
-/**
- * Duplicate a lieu
- */
 function duplicateLieu(lieu: Lieu) {
   const duplicate: Lieu = {
     ...lieu,
@@ -100,7 +71,6 @@ function duplicateLieu(lieu: Lieu) {
 
 <template>
   <div class="library-section animate-fadeIn">
-    <!-- Header -->
     <div class="library-header">
       <div class="library-header-left">
         <h3 class="library-title">
@@ -149,7 +119,6 @@ function duplicateLieu(lieu: Lieu) {
       </div>
     </div>
 
-    <!-- Content -->
     <EntityList
       :entities="lieux"
       :search-query="searchQuery"
@@ -169,7 +138,6 @@ function duplicateLieu(lieu: Lieu) {
       </template>
     </EntityList>
 
-    <!-- Create/Edit Modal -->
     <EntityModal
       :is-open="isModalOpen"
       :mode="modalMode"
@@ -179,7 +147,6 @@ function duplicateLieu(lieu: Lieu) {
       @save="handleSave"
     />
 
-    <!-- Delete Confirmation Modal -->
     <ConfirmModal
       v-if="isConfirmDeleteOpen"
       title="Supprimer le lieu"

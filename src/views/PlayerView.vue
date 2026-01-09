@@ -1,6 +1,4 @@
 <script setup lang="ts">
-// PlayerView.vue - Main player interface view
-// Developer B - Player View
 import { ref, computed, watch } from 'vue'
 import { usePlayerStore } from '@/stores/playerStore'
 import { useEntityStore } from '@/stores/entityStore'
@@ -12,26 +10,21 @@ import {
 } from '@/components/player'
 import type { Joueur } from '@/models/game'
 
-// Stores
 const playerStore = usePlayerStore()
 const entityStore = useEntityStore()
 
-// Selected player ID
 const selectedPlayerId = ref<string | null>(null)
 
-// Get selected player object
 const selectedPlayer = computed<Joueur | null>(() => {
   if (!selectedPlayerId.value) return null
   return playerStore.players.find(p => p.id === selectedPlayerId.value) || null
 })
 
-// Get player's current location
 const currentLocation = computed(() => {
   if (!selectedPlayer.value?.idLieu) return null
   return entityStore.lieux.find(l => l.id === selectedPlayer.value?.idLieu) || null
 })
 
-// Auto-select first player if none selected
 watch(() => playerStore.players, (players) => {
   const firstPlayer = players[0]
   if (firstPlayer && !selectedPlayerId.value) {
@@ -39,25 +32,16 @@ watch(() => playerStore.players, (players) => {
   }
 }, { immediate: true })
 
-/**
- * Handle player selection
- */
 function handlePlayerSelect(playerId: string) {
   selectedPlayerId.value = playerId
 }
 
-/**
- * Handle player movement
- */
 function handlePlayerMove(lieuId: string) {
-  // Could trigger additional effects here
-  console.log('Player moved to:', lieuId)
 }
 </script>
 
 <template>
   <div class="player-view">
-    <!-- Page Header -->
     <header class="player-page-header">
       <div class="header-content">
         <h1 class="page-title">Interface Joueur</h1>
@@ -67,27 +51,21 @@ function handlePlayerMove(lieuId: string) {
       </div>
     </header>
 
-    <!-- Main Content -->
     <main class="player-content">
       <div class="player-layout">
-        <!-- Left Sidebar - Player Selection & Actions -->
         <aside class="player-sidebar">
-          <!-- Player Selector -->
           <PlayerSelector
             :selected-player-id="selectedPlayerId"
             @select="handlePlayerSelect"
           />
 
-          <!-- Location Selector -->
           <LocationSelector
             :player="selectedPlayer"
             @move="handlePlayerMove"
           />
         </aside>
 
-        <!-- Main Area -->
         <div class="player-main">
-          <!-- Player Info Card -->
           <div v-if="selectedPlayer" class="player-info-card animate-fadeIn">
             <div class="player-avatar-large" :class="selectedPlayer.etat === 'vivant' ? 'alive' : 'dead'">
               {{ selectedPlayer.pseudoPerso.charAt(0).toUpperCase() }}
@@ -136,7 +114,6 @@ function handlePlayerMove(lieuId: string) {
             </div>
           </div>
 
-          <!-- No player selected -->
           <div v-else class="no-player-card">
             <svg 
               xmlns="http://www.w3.org/2000/svg" 
@@ -157,12 +134,9 @@ function handlePlayerMove(lieuId: string) {
             <p>Sélectionnez un joueur dans la liste pour voir ses informations</p>
           </div>
 
-          <!-- Inventory & Clues Grid -->
           <div class="content-grid">
-            <!-- Player Inventory -->
             <PlayerInventory :player="selectedPlayer" />
 
-            <!-- Shared Clues -->
             <SharedClues />
           </div>
         </div>
@@ -244,6 +218,7 @@ function handlePlayerMove(lieuId: string) {
   border: 1px solid var(--color-border);
 }
 
+/* Player Info Card */
 .player-avatar-large {
   width: 80px;
   height: 80px;
@@ -325,7 +300,6 @@ function handlePlayerMove(lieuId: string) {
   margin: 0;
 }
 
-/* No player card */
 .no-player-card {
   display: flex;
   flex-direction: column;
@@ -356,14 +330,12 @@ function handlePlayerMove(lieuId: string) {
   margin: 0;
 }
 
-/* Content Grid */
 .content-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.25rem;
 }
 
-/* Responsive */
 @media (max-width: 1024px) {
   .player-layout {
     grid-template-columns: 1fr;

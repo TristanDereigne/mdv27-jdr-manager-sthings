@@ -5,7 +5,7 @@ import CampaignManager from "@/components/campaign/CampaignManager.vue"
 import ChapterManager from "@/components/campaign/ChapterManager.vue"
 import QuestManager from "@/components/campaign/QuestManager.vue"
 import PlayerManager from "@/components/campaign/PlayerManager.vue"
-import ContentManager from "@/components/campaign/ContentManager.vue" // Import
+import ContentManager from "@/components/campaign/ContentManager.vue"
 
 const currentTab = ref('campaigns')
 

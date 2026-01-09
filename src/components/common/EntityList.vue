@@ -1,13 +1,9 @@
 <script setup lang="ts">
-// EntityList.vue - Generic list component for displaying entities
-// Developer B - Common Components
 import { computed } from 'vue'
 import type { Lieu, Objet, Indice, PNJ } from '@/models/game'
 
-// Entity type union
 type Entity = Lieu | Objet | Indice | PNJ
 
-// Props definition
 interface Props {
   entities: Entity[]
   entityType: 'lieu' | 'objet' | 'indice' | 'pnj'
@@ -18,14 +14,12 @@ const props = withDefaults(defineProps<Props>(), {
   searchQuery: ''
 })
 
-// Emits definition
 const emit = defineEmits<{
   (e: 'edit', entity: Entity): void
   (e: 'delete', entity: Entity): void
   (e: 'duplicate', entity: Entity): void
 }>()
 
-// Filter entities based on search query
 const filteredEntities = computed(() => {
   if (!props.searchQuery.trim()) {
     return props.entities
@@ -43,9 +37,6 @@ const filteredEntities = computed(() => {
   })
 })
 
-/**
- * Get description or text based on entity type
- */
 function getEntityContent(entity: Entity): string {
   if ('description' in entity) {
     return entity.description
@@ -56,9 +47,6 @@ function getEntityContent(entity: Entity): string {
   return ''
 }
 
-/**
- * Truncate text to specified length
- */
 function truncateText(text: string, maxLength: number = 100): string {
   if (text.length <= maxLength) return text
   return text.substring(0, maxLength).trim() + '...'
@@ -67,7 +55,6 @@ function truncateText(text: string, maxLength: number = 100): string {
 
 <template>
   <div class="entity-list">
-    <!-- Entity cards grid -->
     <div v-if="filteredEntities.length > 0" class="entity-grid">
       <div 
         v-for="entity in filteredEntities" 
@@ -75,12 +62,9 @@ function truncateText(text: string, maxLength: number = 100): string {
         class="entity-card"
         :class="{ 'entity-hidden': entity.hidden }"
       >
-        <!-- Card Header -->
         <div class="entity-card-header">
           <div class="entity-info">
-            <!-- Icon -->
             <div class="entity-icon" :class="`entity-icon-${entityType}`">
-              <!-- Map icon for lieu -->
               <svg 
                 v-if="entityType === 'lieu'"
                 xmlns="http://www.w3.org/2000/svg" 
@@ -97,7 +81,6 @@ function truncateText(text: string, maxLength: number = 100): string {
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
 
-              <!-- Package icon for objet -->
               <svg 
                 v-else-if="entityType === 'objet'"
                 xmlns="http://www.w3.org/2000/svg" 
@@ -115,7 +98,6 @@ function truncateText(text: string, maxLength: number = 100): string {
                 <line x1="12" y1="22" x2="12" y2="12"></line>
               </svg>
 
-              <!-- Lightbulb icon for indice -->
               <svg 
                 v-else-if="entityType === 'indice'"
                 xmlns="http://www.w3.org/2000/svg" 
@@ -133,7 +115,6 @@ function truncateText(text: string, maxLength: number = 100): string {
                 <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
               </svg>
 
-              <!-- User icon for PNJ -->
               <svg 
                 v-else-if="entityType === 'pnj'"
                 xmlns="http://www.w3.org/2000/svg" 
@@ -151,22 +132,18 @@ function truncateText(text: string, maxLength: number = 100): string {
               </svg>
             </div>
 
-            <!-- Name -->
             <h4 class="entity-card-title">{{ entity.nom }}</h4>
           </div>
 
-          <!-- Hidden badge -->
           <span v-if="entity.hidden" class="badge badge-muted">
             Masqué
           </span>
         </div>
 
-        <!-- Card Content -->
         <p class="entity-card-description">
           {{ truncateText(getEntityContent(entity)) || 'Aucune description' }}
         </p>
 
-        <!-- Card Actions -->
         <div class="entity-card-actions">
           <button 
             class="btn-icon tooltip" 
@@ -236,7 +213,6 @@ function truncateText(text: string, maxLength: number = 100): string {
       </div>
     </div>
 
-    <!-- Empty state slot -->
     <slot v-else name="empty"></slot>
   </div>
 </template>
